@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">උතුම් වෙසක් මංගල්‍යයක් වේවා!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@100..900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vesak: {
+                            navy: '#050c1a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            orange: '#ff9933',
+                            crimson: '#cc0000',
+                            blue: '#0033cc',
+                            white: '#ffffff',
+                            maroon: '#800000',
+                            glow: '#ffcc00'
+                        }
+                    },
+                    fontFamily: {
+                        sinhala: ['Noto Sans Sinhala', 'sans-serif'],
+                        serif: ['Abhaya Libre', 'serif'],
+                        cursive: ['Great Vibes', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #050c1a;
+            overflow-x: hidden;
+        }
+        .buddhist-flag-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .lantern-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 204, 0, 0.8));
+        }
+        .lamp-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 102, 0, 0.9));
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+        }
+        .buddhist-strip {
+            background: linear-gradient(to right, #0033cc 16.6%, #ff9933 16.6% 33.2%, #cc0000 33.2% 49.8%, #ffffff 49.8% 66.4%, #ff9933 66.4% 83%, #800000 83%);
+            height: 4px;
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .swaying-lantern {
+            animation: sway 6s infinite ease-in-out;
+            transform-origin: top center;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .glowing-button {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sinhala text-white selection:bg-vesak-gold selection:text-vesak-navy">
+
+    <!-- BUDGET TEMPLE FLAG TOP BAR -->
+    <div class="buddhist-strip w-full fixed top-0 left-0 z-50"></div>
+
+    <!-- COVER LEVEL: LIGHT THE PATH -->
+    <div id="cover-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-gradient-to-b from-vesak-navy via-[#071329] to-vesak-navy transition-all duration-1000">
+        <canvas id="cover-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50"></canvas>
+        
+        <div class="relative z-10 text-center px-4 max-w-lg space-y-8">
+            <div class="space-y-2">
+                <span class="text-xs uppercase tracking-[0.3em] text-vesak-gold font-bold">සුබ වෙසක් මංගල්‍යයක් වේවා!</span>
+                <h1 class="font-serif text-3xl md:text-5xl text-vesak-goldlight font-extrabold leading-tight text-glow">ශ්‍රී සම්බුද්ධ ජයන්ති<br>වෙසක් ප්‍රණාමය</h1>
+            </div>
+
+            <!-- Glowing Lantern Vector -->
+            <div class="relative w-48 h-48 mx-auto swaying-lantern">
+                <svg class="w-full h-full text-vesak-gold lantern-glow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L85 40 L50 75 L15 40 Z" fill="rgba(255, 204, 0, 0.15)" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 15 L75 40 L50 65 L25 40 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    <circle cx="50" cy="40" r="12" fill="url(#goldGradient)" class="animate-pulse"/>
+                    <line x1="25" y1="40" x2="25" y2="85" stroke="currentColor" stroke-width="1"/>
+                    <line x1="50" y1="75" x2="50" y2="95" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="75" y1="40" x2="75" y2="85" stroke="currentColor" stroke-width="1"/>
+                    <defs>
+                        <radialGradient id="goldGradient">
+                            <stop offset="0%" stop-color="#fff"/>
+                            <stop offset="100%" stop-color="#ff9933"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="space-y-4">
+                <p id="cover-sender-display" class="text-sm text-gray-300 italic">ඔබ වෙත එවූ සුබපැතුමකි</p>
+                <button id="btn-enter" class="glowing-button bg-gradient-to-r from-vesak-gold to-vesak-orange text-vesak-navy font-bold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-all text-sm uppercase tracking-wider flex items-center gap-3 mx-auto">
+                    <i class="fa-solid fa-fire-burner lamp-glow"></i> පහන දල්වා ඇතුළු වන්න
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLE AMBIENT MUSIC CONTROL -->
+    <div id="audio-container" class="fixed bottom-6 right-6 z-50 hidden">
+        <button id="btn-audio-toggle" class="w-12 h-12 bg-vesak-gold text-vesak-navy rounded-full flex items-center justify-center shadow-lg border border-vesak-goldlight/50 hover:scale-110 transition-all" title="සංගීතය ක්‍රියාත්මක කරන්න">
+            <i id="audio-icon" class="fas fa-bell text-lg animate-bounce"></i>
+        </button>
+    </div>
+
+    <!-- MAIN DISPLAY CANVAS BACKGROUND -->
+    <canvas id="main-particles" class="fixed inset-0 w-full h-full pointer-events-none z-20 hidden"></canvas>
+
+    <!-- CONTENT WRAPPER -->
+    <div id="main-wrapper" class="hidden opacity-0 transition-opacity duration-1000 relative z-30 pb-20">
+        
+        <!-- HERO HEADLINE -->
+        <header class="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-6 overflow-hidden">
+            <div class="absolute w-96 h-96 bg-vesak-gold/10 rounded-full blur-3xl -z-10"></div>
+            
+            <div class="max-w-3xl space-y-6">
+                <span class="text-xs uppercase tracking-[0.4em] text-vesak-gold font-bold block">උතුම් තෙමඟුල සිහිපත් කෙරෙන</span>
+                <h1 id="main-header-title" class="font-serif text-4xl md:text-7xl font-extrabold text-vesak-goldlight leading-tight text-glow">
+                    සාමකාමී වෙසක් මංගල්‍යයක් වේවා!
+                </h1>
+                
+                <div class="flex justify-center items-center gap-4 my-6">
+                    <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-vesak-gold"></span>
+                    <i class="fa-solid fa-dharmachakra text-vesak-gold text-2xl animate-spin" style="animation-duration: 20s"></i>
+                    <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-vesak-gold"></span>
+                </div>
+
+                <div class="space-y-4 max-w-xl mx-auto bg-black/40 p-6 rounded-2xl border border-vesak-gold/20 backdrop-blur-md">
+                    <p id="main-greeting-text" class="text-sm md:text-base text-gray-200 leading-relaxed">
+                        ත්‍රිවිධ රත්නයේ අනන්ත ආශිර්වාදයෙන් ඔබ සැමටත්, ඔබගේ පවුලේ සියලු දෙනාටත් නිදුක් නීරෝගී, වාසනාවන්ත, සැනසිලිදායක උතුම් වෙසක් මංගල්‍යයක් වේවායි සාදරයෙන් ප්‍රාර්ථනා කරමි!
+                    </p>
+                    <p id="main-sender-signature" class="font-serif text-vesak-gold text-lg font-bold pt-2 border-t border-vesak-gold/10"></p>
+                </div>
+            </div>
+
+            <div class="absolute bottom-8 animate-bounce text-vesak-gold/60 text-xs flex flex-col items-center gap-1">
+                <span>පහළට යන්න</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <!-- BUDDHIST DHAMMAPADA INSIGHT -->
+        <section class="max-w-4xl mx-auto px-6 py-12 text-center">
+            <div class="bg-gradient-to-b from-[#0b1b36] to-vesak-navy p-8 md:p-12 rounded-3xl border border-vesak-gold/10 shadow-2xl relative">
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-vesak-gold text-vesak-navy rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-quote-left text-xs"></i>
+                </div>
+                
+                <span class="text-[11px] uppercase tracking-widest text-vesak-gold block mb-4">උතුම් ධම්ම පදය</span>
+                <h3 id="dhamma-pali" class="font-serif text-xl md:text-2xl font-bold text-vesak-goldlight mb-4">"මනොපුබ්බංගමා ධම්මා - මනොසෙට්ඨා මනොමයා"</h3>
+                <p id="dhamma-sinhala" class="text-sm md:text-base text-gray-300 italic max-w-2xl mx-auto">"සියලු ධර්මයන්ට සිත පෙරටු වෙයි. සිතම ශ්‍රේෂ්ඨ වෙයි. සිතින්ම උපදියි."</p>
+                
+                <button id="btn-next-verse" class="mt-6 text-xs text-vesak-gold border border-vesak-gold/30 rounded-full px-4 py-2 hover:bg-vesak-gold hover:text-vesak-navy transition-all">
+                    <i class="fa-solid fa-rotate mr-1"></i> වෙනත් දහම් පදයක් කියවන්න
+                </button>
+            </div>
+        </section>
+
+        <!-- LIGHT A DIGITAL OIL LAMP AND LEAVE A BLESSING -->
+        <section class="max-w-5xl mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Lighting Section Visuals -->
+                <div class="bg-[#0b1b36]/60 p-8 rounded-3xl border border-vesak-gold/10 text-center space-y-6 relative overflow-hidden">
+                    <h3 class="font-serif text-2xl text-vesak-goldlight font-bold">ඩිජිටල් පහනක් දල්වන්න</h3>
+                    <p class="text-xs text-gray-400">වෙසක් මංගල්‍යය නිමිත්තෙන් සජීවීව ඩිජිටල් පහනක් දල්වා ප්‍රාර්ථනාවක් එක් කරන්න.</p>
+                    
+                    <!-- Lit lamp interactive visual -->
+                    <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+                        <div id="pahan-flame" class="absolute top-4 w-6 h-10 bg-gradient-to-t from-vesak-orange to-vesak-glow rounded-full blur-[2px] animate-pulse opacity-0 transition-opacity duration-700"></div>
+                        <svg class="w-28 h-28 text-vesak-gold" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 60 C10 80, 90 80, 90 60 C80 50, 60 48, 50 48 C40 48, 20 50, 10 60 Z" fill="#aa5500" stroke="#773300" stroke-width="2"/>
+                            <ellipse cx="50" cy="54" rx="35" ry="8" fill="#552200"/>
+                        </svg>
+                    </div>
+
+                    <!-- Counter -->
+                    <div class="text-sm">
+                        දල්වා ඇති මුළු පහන් සංඛ්‍යාව: <span id="lamp-counter" class="text-xl font-bold text-vesak-gold ml-1">124</span>
+                    </div>
+
+                    <!-- Lamp form -->
+                    <form id="lamp-form" class="space-y-4 text-left">
+                        <div>
+                            <input 
+                                type="text" 
+                                id="lamp-user-name" 
+                                required 
+                                placeholder="ඔබේ නම" 
+                                class="w-full px-4 py-3 bg-vesak-navy/80 border border-vesak-gold/30 rounded-xl focus:ring-1 focus:ring-vesak-gold focus:outline-none text-sm text-white"
+                            />
+                        </div>
+                        <div>
+                            <input 
+                                type="text" 
+                                id="lamp-wish" 
+                                required 
+                                placeholder="පහන දල්වා ප්‍රාර්ථනා කරන දෙය..." 
+                                class="w-full px-4 py-3 bg-vesak-navy/80 border border-vesak-gold/30 rounded-xl focus:ring-1 focus:ring-vesak-gold focus:outline-none text-sm text-white"
+                            />
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-vesak-orange to-vesak-gold text-vesak-navy font-bold rounded-xl text-sm transition-all hover:brightness-110 active:scale-95 shadow-md flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-fire"></i> ඩිජිටල් පහන දල්වන්න
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Wishes Feed -->
+                <div class="space-y-6">
+                    <div class="border-l-4 border-vesak-gold pl-4">
+                        <h3 class="font-serif text-2xl text-vesak-goldlight font-bold">ප්‍රාර්ථනා පුවරුව</h3>
+                        <p class="text-xs text-gray-400">අන් අය එක් කළ උදාර වෙසක් ප්‍රාර්ථනාවන්</p>
+                    </div>
+
+                    <div id="wishes-board" class="space-y-4 max-h-[360px] overflow-y-auto pr-2">
+                        <!-- Dynamic Wishes will insert here -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CREATE YOUR OWN CUSTOM CARD (CUSTOMIZE BOTH SENDER & MESSAGE) -->
+        <section class="max-w-2xl mx-auto px-6 py-12">
+            <div class="bg-gradient-to-r from-[#0d1627] to-[#0d2142] p-8 rounded-3xl border border-vesak-gold/30 shadow-xl text-center space-y-6 relative">
+                <h3 class="font-serif text-2xl text-vesak-goldlight font-bold">ඔබේ නමින් සහ ප්‍රාර්ථනාවෙන් සුබපැතුම් පතක් හදන්න</h3>
+                <p class="text-xs text-gray-300">ඔබේ නම සහ මිතුරන්ට යැවීමට කැමති විශේෂ වෙසක් ප්‍රාර්ථනා පණිවිඩය ඇතුළත් කර "සුබපැතුම් ලින්ක් එක හදන්න" ඔබන්න. ඉන්පසු එයWhatsApp හරහා බෙදාගන්න.</p>
+                
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-vesak-gold mb-2">ඔබගේ නම</label>
+                        <input 
+                            type="text" 
+                            id="custom-sender-name" 
+                            placeholder="උදා: නිමල් පෙරේරා" 
+                            class="w-full px-4 py-3 bg-vesak-navy border border-vesak-gold/20 rounded-xl text-sm text-white focus:border-vesak-gold focus:outline-none"
+                        />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-vesak-gold mb-2">ඔබේ වෙසක් ප්‍රාර්ථනාව / සුබපැතුම් පණිවිඩය</label>
+                        <textarea 
+                            id="custom-sender-msg" 
+                            rows="3"
+                            placeholder="ත්‍රිවිධ රත්නයේ අනන්ත ආශිර්වාදයෙන් නිදුක් නීරෝගී, වාසනාවන්ත, සැනසිලිදායක උතුම් වෙසක් මංගල්‍යයක් වේවා!" 
+                            class="w-full px-4 py-3 bg-vesak-navy border border-vesak-gold/20 rounded-xl text-sm text-white focus:border-vesak-gold focus:outline-none resize-none"
+                        ></textarea>
+                    </div>
+                    
+                    <button 
+                        id="btn-generate-link" 
+                        class="w-full py-3 bg-vesak-gold text-vesak-navy font-bold rounded-xl text-sm transition-all hover:bg-vesak-goldlight active:scale-95 flex items-center justify-center gap-2 shadow-md"
+                    >
+                        <i class="fa-solid fa-link"></i> සුබපැතුම් ලින්ක් එක හදන්න
+                    </button>
+                </div>
+
+                <!-- Link copy area (hidden initially) -->
+                <div id="share-area" class="hidden space-y-3 pt-4 border-t border-vesak-gold/20">
+                    <p class="text-xs text-green-400"><i class="fa-solid fa-circle-check mr-1"></i> ඔබගේ සුබපැතුම් සබැඳිය සාර්ථකව සූදානම් කර ඇත!</p>
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="generated-link-input" 
+                            readonly 
+                            class="flex-1 px-3 py-2 bg-vesak-navy border border-vesak-gold/30 rounded-lg text-xs text-gray-300"
+                        />
+                        <button 
+                            id="btn-copy-link" 
+                            class="bg-vesak-gold text-vesak-navy font-bold px-4 rounded-lg text-xs hover:bg-vesak-goldlight"
+                        >
+                            Copy
+                        </button>
+                    </div>
+                    <div class="flex justify-center gap-4 pt-2">
+                        <a id="btn-share-whatsapp" href="#" target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-4 rounded-full text-xs flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-12 text-xs text-gray-500 max-w-sm mx-auto space-y-4">
+            <div class="w-16 h-[1px] bg-vesak-gold/20 mx-auto"></div>
+            <p id="footer-year">බුද්ධ වර්ෂ 2570 | වෙසක් පුර පසළොස්වක පොහෝ දින</p>
+            <p class="text-[10px] text-gray-600">නිමැවුම: Digital Vesak Wishing Engine</p>
+        </footer>
+
+    </div>
+
+    <!-- Notification toast for action confirmations -->
+    <div id="toast-notif" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-vesak-gold text-vesak-navy px-6 py-3 rounded-full text-xs font-bold shadow-2xl z-50 opacity-0 pointer-events-none transition-all duration-300">
+        Copied to clipboard!
+    </div>
+
+    <script>
+        // ==========================================
+        // DYNAMIC CENTRAL CONFIGURATION DATA DICTIONARY
+        // ==========================================
+        const VESAK_DATA = {
+            title: "උතුම් වෙසක් මංගල්‍යයක් වේවා!",
+            year: "බුද්ධ වර්ෂ 2570 වෙසක් මංගල්‍යය",
+            defaultSender: "අප සැමගෙන්",
+            defaultGreetingMessage: "ත්‍රිවිධ රත්නයේ අනන්ත ආශිර්වාදයෙන් ඔබ සැමටත්, ඔබගේ පවුලේ සියලු දෙනාටත් නිදුක් නීරෝගී, වාසනාවන්ත, සැනසිලිදායක උතුම් වෙසක් මංගල්‍යයක් වේවායි සාදරයෙන් ප්‍රාර්ථනා කරමි!",
+            dhammaVerses: [
+                { pali: "මනොපුබ්බංගමා ධම්මා - මනොසෙට්ඨා මනොමයා", sinhala: "සියලු ධර්මයන්ට සිත පෙරටු වෙයි. සිතම ශ්‍රේෂ්ඨ වෙයි. සිතින්ම උපදියි." },
+                { pali: "ආරොග්‍යපරමා ලාභා - සන්තුට්ඨිපරමං ධනං", sinhala: "නිරෝගීකම උතුම්ම ලාභයයි. සතුට උතුම්ම ධනයයි." },
+                { pali: "නත්ථි සන්ති පරං සුඛං", sinhala: "නිවනට වඩා උතුම් සැපතක් තවත් නැත." },
+                { pali: "ධම්මපීති සුඛං සේති - විප්පසන්නෙන චේතසා", sinhala: "ධර්මයෙන් ප්‍රීති වන්නා පහන් වූ සිතින් යුතුව සුවසේ නිදයි." }
+            ],
+            audio: {
+                frequency: 293.66, // Warm Bell frequency (D4 note)
+                intervalMs: 8000
+            },
+            canvas: {
+                fireflyColor: 'rgba(255, 190, 40, 0.75)',
+                starColor: 'rgba(255, 255, 255, 0.9)'
+            }
+        };
+
+        // --- GET CUSTOM SENDER NAME & MESSAGE FROM URL QUERY PARAM ---
+        const urlParams = new URLSearchParams(window.location.search);
+        let customSender = urlParams.get('from');
+        let customMsg = urlParams.get('msg');
+
+        if (customSender) {
+            customSender = decodeURIComponent(customSender);
+        } else {
+            customSender = VESAK_DATA.defaultSender;
+        }
+
+        if (customMsg) {
+            customMsg = decodeURIComponent(customMsg);
+        } else {
+            customMsg = VESAK_DATA.defaultGreetingMessage;
+        }
+
+        // --- INITIALIZE THE DOM USING CONFIG DATA ---
+        function initVesakContent() {
+            document.title = VESAK_DATA.title;
+            document.getElementById('cover-sender-display').innerText = `මෙය ${customSender} විසින් ඔබ වෙත එවූ සුබපැතුමකි.`;
+            document.getElementById('main-sender-signature').innerText = `- ${customSender} -`;
+            document.getElementById('main-greeting-text').innerText = customMsg;
+            document.getElementById('footer-year').innerText = `${VESAK_DATA.year} | වෙසක් පුර පසළොස්වක පොහෝ දින`;
+            
+            // Populate initial Dhamma Verse
+            setDhammaVerse(0);
+        }
+
+        let verseIndex = 0;
+        function setDhammaVerse(idx) {
+            const verse = VESAK_DATA.dhammaVerses[idx];
+            document.getElementById('dhamma-pali').innerText = `"${verse.pali}"`;
+            document.getElementById('dhamma-sinhala').innerText = `"${verse.sinhala}"`;
+        }
+
+        document.getElementById('btn-next-verse').addEventListener('click', () => {
+            verseIndex = (verseIndex + 1) % VESAK_DATA.dhammaVerses.length;
+            setDhammaVerse(verseIndex);
+        });
+
+        // Initialize content immediately
+        initVesakContent();
+
+
+        // --- AMBIENT SOUND ENGINE (TEMPLE CHIME via WEB AUDIO API) ---
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let audioInterval = null;
+
+        function initAudio() {
+            if (audioCtx) return;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+        }
+
+        function playTempleBell(freq, duration = 4.5) {
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // Rich overtones to make it sound like a temple bell
+            const overtone = audioCtx.createOscillator();
+            const overtoneGain = audioCtx.createGain();
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(freq * 1.5, audioCtx.currentTime);
+            overtoneGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
+
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration - 1);
+
+            osc.connect(filter);
+            overtone.connect(filter);
+            
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+            overtone.start();
+            osc.stop(audioCtx.currentTime + duration);
+            overtone.stop(audioCtx.currentTime + duration);
+        }
+
+        function startBellLoop() {
+            isAudioPlaying = true;
+            playTempleBell(VESAK_DATA.audio.frequency);
+            audioInterval = setInterval(() => {
+                playTempleBell(VESAK_DATA.audio.frequency);
+            }, VESAK_DATA.audio.intervalMs);
+            updateBellIcon(true);
+        }
+
+        function stopBellLoop() {
+            isAudioPlaying = false;
+            if (audioInterval) clearInterval(audioInterval);
+            updateBellIcon(false);
+        }
+
+        function updateBellIcon(playing) {
+            const icon = document.getElementById('audio-icon');
+            if (playing) {
+                icon.className = 'fas fa-bell text-lg text-vesak-navy animate-pulse';
+            } else {
+                icon.className = 'fas fa-bell-slash text-lg text-gray-500';
+            }
+        }
+
+        document.getElementById('btn-audio-toggle').addEventListener('click', () => {
+            initAudio();
+            if (isAudioPlaying) {
+                stopBellLoop();
+            } else {
+                startBellLoop();
+            }
+        });
+
+
+        // --- PARTICLE EFFECT CANVAS ENGINE (Glow rising embers & Stars) ---
+        function runParticleCanvas(canvasId, densityMultiplier = 1) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            let width = canvas.width = canvas.offsetWidth;
+            let height = canvas.height = canvas.offsetHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            });
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                    this.y = Math.random() * height;
+                }
+
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = height + 10;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedY = -(Math.random() * 0.7 + 0.3) * densityMultiplier;
+                    this.speedX = (Math.random() * 0.4 - 0.2) * densityMultiplier;
+                    this.opacity = Math.random() * 0.6 + 0.3;
+                    this.growSpeed = Math.random() * 0.01;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.y / 40) * 0.2;
+                    this.opacity -= 0.001;
+
+                    if (this.y < -10 || this.opacity <= 0) {
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.opacity;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = VESAK_DATA.canvas.fireflyColor;
+                    ctx.fillStyle = VESAK_DATA.canvas.fireflyColor;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            const particles = [];
+            const maxParticles = width < 768 ? 20 : 50;
+
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        // --- INTERACTIVE SYSTEM CONTROLLERS ---
+        const btnEnter = document.getElementById('btn-enter');
+        const coverOverlay = document.getElementById('cover-overlay');
+        const mainWrapper = document.getElementById('main-wrapper');
+        const audioContainer = document.getElementById('audio-container');
+        const mainParticlesCanvas = document.getElementById('main-particles');
+
+        runParticleCanvas('cover-canvas', 0.5);
+
+        btnEnter.addEventListener('click', () => {
+            initAudio();
+            startBellLoop();
+
+            coverOverlay.classList.add('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                coverOverlay.classList.add('hidden');
+                mainWrapper.classList.remove('hidden');
+                audioContainer.classList.remove('hidden');
+                mainParticlesCanvas.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    mainWrapper.classList.add('opacity-100');
+                    runParticleCanvas('main-particles', 1.2);
+                }, 100);
+
+            }, 1000);
+        });
+
+
+        // --- INTERACTIVE DIGITAL OIL LAMP & BLESSINGS WALL ENGINE ---
+        const defaultWishes = [
+            { author: "මාලනී ගුණසේකර", text: "මෙම උතුම් පෝ දින සියලු දෙනාටම සැනසීම හා නීරෝගීභාවය ලැබේවා!" },
+            { author: "රුවන් දිසානායක", text: "ලක්වැසි සැමට පින්බර සන්සුන් වෙසක් මංගල්‍යයක් වේවා!" },
+            { author: "සමන් කුමාර", text: "සිත පිරිසිදුව තබාගෙන නිවන් මග අවබෝධ කරගැනීමට ශක්තිය ලැබේවා!" }
+        ];
+
+        let savedWishes = JSON.parse(localStorage.getItem('vesak_wishes')) || defaultWishes;
+        let lampCount = savedWishes.length + 124; // Base dummy counter
+
+        function renderWishesBoard() {
+            const board = document.getElementById('wishes-board');
+            board.innerHTML = '';
+            
+            savedWishes.forEach((wish, idx) => {
+                const wishCard = document.createElement('div');
+                wishCard.className = 'bg-[#0b1b36]/40 p-4 rounded-xl border border-vesak-gold/10 relative transition-all duration-300 hover:border-vesak-gold/30';
+                wishCard.innerHTML = `
+                    <div class="absolute top-2 right-3 text-vesak-gold/20 text-xl font-serif">“</div>
+                    <p class="text-xs text-gray-300 leading-relaxed italic">"${wish.text}"</p>
+                    <div class="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[10px]">
+                        <span class="font-bold text-vesak-goldlight">${wish.author}</span>
+                        <span class="text-orange-400 font-semibold"><i class="fa-solid fa-fire mr-1 text-[8px]"></i> පහනක් දැල්වීය</span>
+                    </div>
+                `;
+                board.appendChild(wishCard);
+            });
+
+            document.getElementById('lamp-counter').innerText = lampCount;
+        }
+
+        const lampForm = document.getElementById('lamp-form');
+        lampForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('lamp-user-name').value;
+            const wishText = document.getElementById('lamp-wish').value;
+            
+            const newWish = {
+                author: name,
+                text: wishText
+            };
+
+            savedWishes.unshift(newWish);
+            localStorage.setItem('vesak_wishes', JSON.stringify(savedWishes));
+            
+            lampCount++;
+            
+            // Light animation triggering
+            const flame = document.getElementById('pahan-flame');
+            flame.classList.remove('opacity-0');
+            flame.classList.add('opacity-100');
+
+            // Reset Form & Render Updated List
+            lampForm.reset();
+            renderWishesBoard();
+
+            showToast("ඔබ සාර්ථකව ඩිජිටල් පහනක් දල්වා ප්‍රාර්ථනාවක් එක් කළා!");
+
+            // Play ambient bell on successful lighting
+            playTempleBell(VESAK_DATA.audio.frequency * 1.2, 5);
+        });
+
+        // First render of blessings wall
+        renderWishesBoard();
+
+
+        // --- DYNAMIC CUSTOM WISH CARD GENERATOR (WITH CUSTOM MSG CAPABILITY) ---
+        const btnGenerateLink = document.getElementById('btn-generate-link');
+        const customSenderInput = document.getElementById('custom-sender-name');
+        const customSenderMsg = document.getElementById('custom-sender-msg');
+        const shareArea = document.getElementById('share-area');
+        const generatedLinkInput = document.getElementById('generated-link-input');
+        const btnCopyLink = document.getElementById('btn-copy-link');
+
+        btnGenerateLink.addEventListener('click', () => {
+            const senderName = customSenderInput.value.trim();
+            const senderMsg = customSenderMsg.value.trim();
+
+            if (!senderName) {
+                showToast("කරුණාකර ඔබගේ නම ඇතුළත් කරන්න!");
+                return;
+            }
+
+            // Fallback to default greeting if message is left blank
+            const finalMsg = senderMsg ? senderMsg : VESAK_DATA.defaultGreetingMessage;
+
+            const currentUrlBase = window.location.origin + window.location.pathname;
+            const finalShareUrl = `${currentUrlBase}?from=${encodeURIComponent(senderName)}&msg=${encodeURIComponent(finalMsg)}`;
+            
+            generatedLinkInput.value = finalShareUrl;
+            shareArea.classList.remove('hidden');
+
+            // Set up share buttons
+            const whatsappText = encodeURIComponent(`🌸 සාමකාමී වෙසක් මංගල්‍යයක් වේවා! 🌸\n\nමෙන්න මගෙන් ඔයාට ලැබුණු විශේෂිත වෙසක් සුබපැතුම් පත. පහන දල්වා විවෘත කරන්න: `);
+            document.getElementById('btn-share-whatsapp').href = `https://api.whatsapp.com/send?text=${whatsappText}${encodeURIComponent(finalShareUrl)}`;
+        });
+
+        btnCopyLink.addEventListener('click', () => {
+            generatedLinkInput.select();
+            generatedLinkInput.setSelectionRange(0, 99999); // Mobile compatibility
+            document.execCommand('copy');
+            showToast("ලින්ක් එක සාර්ථකව Copy කරගත්තා!");
+        });
+
+        // --- TOAST NOTIFICATION GENERATOR ---
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            toast.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
