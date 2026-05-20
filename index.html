@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">උතුම් වෙසක් මංගල්‍යයක් වේවා!</title>
+    <!-- Tailwind CSS Engine -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts for elegant Sinhala and English Serif layout -->
     <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@100..900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- FontAwesome for symbols -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js Library for high-performance 3D simulations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -14,9 +19,9 @@
                 extend: {
                     colors: {
                         vesak: {
-                            navy: '#050c1a',
+                            navy: '#030814',
                             gold: '#d4af37',
-                            goldlight: '#f3e5ab',
+                            goldlight: '#f9f1cc',
                             orange: '#ff9933',
                             crimson: '#cc0000',
                             blue: '#0033cc',
@@ -37,39 +42,99 @@
     
     <style>
         body {
-            background-color: #050c1a;
+            background-color: #030814;
             overflow-x: hidden;
         }
-        .buddhist-flag-glow {
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-        }
-        .lantern-glow {
-            filter: drop-shadow(0 0 15px rgba(255, 204, 0, 0.8));
-        }
-        .lamp-glow {
-            filter: drop-shadow(0 0 8px rgba(255, 102, 0, 0.9));
-        }
-        .text-glow {
-            text-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
-        }
+        
+        /* Buddhist Flag Top Bar */
         .buddhist-strip {
             background: linear-gradient(to right, #0033cc 16.6%, #ff9933 16.6% 33.2%, #cc0000 33.2% 49.8%, #ffffff 49.8% 66.4%, #ff9933 66.4% 83%, #800000 83%);
-            height: 4px;
+            height: 6px;
         }
-        @keyframes sway {
-            0%, 100% { transform: rotate(-3deg); }
-            50% { transform: rotate(3deg); }
+
+        /* 3D and Glow Visual Filters */
+        .lantern-glow {
+            filter: drop-shadow(0 0 25px rgba(255, 170, 0, 0.85));
+        }
+        .lamp-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 102, 0, 0.95));
+        }
+        .text-glow {
+            text-shadow: 0 0 12px rgba(255, 204, 0, 0.7);
+        }
+
+        /* Continuous Smooth Rotating Dharmachakraya */
+        @keyframes rotateChakra {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .chakra-rotate {
+            animation: rotateChakra 24s linear infinite;
+        }
+
+        /* Physics-based wind swaying for the Vesak Kudu structure */
+        @keyframes swayLantern {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
         }
         .swaying-lantern {
-            animation: sway 6s infinite ease-in-out;
+            animation: swayLantern 7s infinite ease-in-out;
             transform-origin: top center;
         }
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.7; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
+
+        /* Wind-shaken Paper Tassels hanging at the bottom */
+        @keyframes swayTassel {
+            0%, 100% { transform: rotate(-6deg) skewX(-3deg); }
+            50% { transform: rotate(6deg) skewX(3deg); }
+        }
+        .tassel-sway-left {
+            animation: swayTassel 4s infinite ease-in-out;
+            transform-origin: top center;
+        }
+        .tassel-sway-center {
+            animation: swayTassel 4.8s infinite ease-in-out -1s;
+            transform-origin: top center;
+        }
+        .tassel-sway-right {
+            animation: swayTassel 4.2s infinite ease-in-out -2s;
+            transform-origin: top center;
+        }
+
+        /* Flame Flicker Sensation */
+        @keyframes flameFlicker {
+            0%, 100% { 
+                transform: scale(1) rotate(-1deg) skewX(-1deg); 
+                opacity: 0.92; 
+                filter: drop-shadow(0 0 8px rgba(255,153,51,0.8));
+            }
+            25% { 
+                transform: scale(1.08, 0.95) rotate(1.5deg) skewX(1deg); 
+                opacity: 1; 
+                filter: drop-shadow(0 0 12px rgba(255,204,0,0.9));
+            }
+            50% { 
+                transform: scale(0.95, 1.05) rotate(-2deg) skewX(-2deg); 
+                opacity: 0.88; 
+                filter: drop-shadow(0 0 6px rgba(255,102,0,0.7));
+            }
+            75% { 
+                transform: scale(1.03, 1.02) rotate(1deg) skewX(1.5deg); 
+                opacity: 0.96; 
+                filter: drop-shadow(0 0 10px rgba(255,153,51,0.85));
+            }
+        }
+        .animated-flame {
+            animation: flameFlicker 0.45s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        /* Pulsating Button Glow */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.85; transform: scale(1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+            50% { opacity: 1; transform: scale(1.03); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); }
         }
         .glowing-button {
-            animation: pulse-glow 2s infinite ease-in-out;
+            animation: pulseGlow 2.5s infinite ease-in-out;
         }
     </style>
 </head>
@@ -78,29 +143,55 @@
     <!-- BUDGET TEMPLE FLAG TOP BAR -->
     <div class="buddhist-strip w-full fixed top-0 left-0 z-50"></div>
 
-    <!-- COVER LEVEL: LIGHT THE PATH -->
-    <div id="cover-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-gradient-to-b from-vesak-navy via-[#071329] to-vesak-navy transition-all duration-1000">
-        <canvas id="cover-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50"></canvas>
+    <!-- COVER LEVEL: LIGHT THE PATH WITH COMPREHENSIVE VECTOR GRAPHICS -->
+    <div id="cover-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-gradient-to-b from-vesak-navy via-[#071126] to-vesak-navy transition-all duration-1000">
+        <canvas id="cover-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40"></canvas>
         
         <div class="relative z-10 text-center px-4 max-w-lg space-y-8">
-            <div class="space-y-2">
-                <span class="text-xs uppercase tracking-[0.3em] text-vesak-gold font-bold">සුබ වෙසක් මංගල්‍යයක් වේවා!</span>
+            <div class="space-y-3">
+                <span class="text-xs uppercase tracking-[0.35em] text-vesak-gold font-bold">සුබ වෙසක් මංගල්‍යයක් වේවා!</span>
                 <h1 class="font-serif text-3xl md:text-5xl text-vesak-goldlight font-extrabold leading-tight text-glow">ශ්‍රී සම්බුද්ධ ජයන්ති<br>වෙසක් ප්‍රණාමය</h1>
             </div>
 
-            <!-- Glowing Lantern Vector -->
-            <div class="relative w-48 h-48 mx-auto swaying-lantern">
-                <svg class="w-full h-full text-vesak-gold lantern-glow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M50 5 L85 40 L50 75 L15 40 Z" fill="rgba(255, 204, 0, 0.15)" stroke="currentColor" stroke-width="2"/>
-                    <path d="M50 15 L75 40 L50 65 L25 40 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
-                    <circle cx="50" cy="40" r="12" fill="url(#goldGradient)" class="animate-pulse"/>
-                    <line x1="25" y1="40" x2="25" y2="85" stroke="currentColor" stroke-width="1"/>
-                    <line x1="50" y1="75" x2="50" y2="95" stroke="currentColor" stroke-width="1.5"/>
-                    <line x1="75" y1="40" x2="75" y2="85" stroke="currentColor" stroke-width="1"/>
+            <!-- Highly Animated Polyhedral Vesak Lantern Vector -->
+            <div class="relative w-56 h-64 mx-auto swaying-lantern">
+                <svg class="w-full h-full text-vesak-gold lantern-glow" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Hanger loop -->
+                    <circle cx="50" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="50" y1="12" x2="50" y2="20" stroke="currentColor" stroke-width="1.5"/>
+                    
+                    <!-- Main Body Diamond Framing (Translucent faces) -->
+                    <polygon points="50,20 80,50 50,80 20,50" fill="rgba(255, 153, 51, 0.15)" stroke="currentColor" stroke-width="2"/>
+                    <polygon points="50,30 70,50 50,70 30,50" fill="rgba(255, 204, 0, 0.1)" stroke="currentColor" stroke-width="1" stroke-dasharray="2,2"/>
+                    
+                    <!-- Horizontal center support -->
+                    <line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="1.5"/>
+                    
+                    <!-- Inner Golden Core Flame -->
+                    <circle cx="50" cy="50" r="10" fill="url(#coreGlow)" class="animate-pulse"/>
+                    
+                    <!-- Hanging Wind Tassels (Rali Palam) showing separate responsive delays -->
+                    <!-- Left tassel -->
+                    <g class="tassel-sway-left">
+                        <line x1="25" y1="50" x2="25" y2="95" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M22,95 L28,95 L25,110 Z" fill="currentColor"/>
+                    </g>
+                    <!-- Center main tassel -->
+                    <g class="tassel-sway-center">
+                        <line x1="50" y1="80" x2="50" y2="110" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M46,110 L54,110 L50,130 Z" fill="currentColor"/>
+                    </g>
+                    <!-- Right tassel -->
+                    <g class="tassel-sway-right">
+                        <line x1="75" y1="50" x2="75" y2="95" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M72,95 L78,95 L75,110 Z" fill="currentColor"/>
+                    </g>
+                    
                     <defs>
-                        <radialGradient id="goldGradient">
-                            <stop offset="0%" stop-color="#fff"/>
-                            <stop offset="100%" stop-color="#ff9933"/>
+                        <radialGradient id="coreGlow">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="60%" stop-color="#ffcc00"/>
+                            <stop offset="100%" stop-color="transparent"/>
                         </radialGradient>
                     </defs>
                 </svg>
@@ -108,7 +199,7 @@
 
             <div class="space-y-4">
                 <p id="cover-sender-display" class="text-sm text-gray-300 italic">ඔබ වෙත එවූ සුබපැතුමකි</p>
-                <button id="btn-enter" class="glowing-button bg-gradient-to-r from-vesak-gold to-vesak-orange text-vesak-navy font-bold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-all text-sm uppercase tracking-wider flex items-center gap-3 mx-auto">
+                <button id="btn-enter" class="glowing-button bg-gradient-to-r from-vesak-gold to-vesak-orange text-vesak-navy font-bold px-10 py-4 rounded-full shadow-lg hover:scale-105 transition-all text-sm uppercase tracking-wider flex items-center gap-3 mx-auto">
                     <i class="fa-solid fa-fire-burner lamp-glow"></i> පහන දල්වා ඇතුළු වන්න
                 </button>
             </div>
@@ -128,27 +219,47 @@
     <!-- CONTENT WRAPPER -->
     <div id="main-wrapper" class="hidden opacity-0 transition-opacity duration-1000 relative z-30 pb-20">
         
-        <!-- HERO HEADLINE -->
-        <header class="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-6 overflow-hidden">
+        <!-- HERO HEADLINE & SPINNING DHARMACYCLING VECTOR -->
+        <header class="relative min-h-[95vh] flex flex-col justify-center items-center text-center px-6 overflow-hidden">
             <div class="absolute w-96 h-96 bg-vesak-gold/10 rounded-full blur-3xl -z-10"></div>
             
-            <div class="max-w-3xl space-y-6">
+            <div class="max-w-3xl space-y-8">
                 <span class="text-xs uppercase tracking-[0.4em] text-vesak-gold font-bold block">උතුම් තෙමඟුල සිහිපත් කෙරෙන</span>
+                
                 <h1 id="main-header-title" class="font-serif text-4xl md:text-7xl font-extrabold text-vesak-goldlight leading-tight text-glow">
                     සාමකාමී වෙසක් මංගල්‍යයක් වේවා!
                 </h1>
                 
-                <div class="flex justify-center items-center gap-4 my-6">
-                    <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-vesak-gold"></span>
-                    <i class="fa-solid fa-dharmachakra text-vesak-gold text-2xl animate-spin" style="animation-duration: 20s"></i>
-                    <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-vesak-gold"></span>
+                <!-- Dynamic Rotating Dharmachakraya with Detailed Spokes -->
+                <div class="flex justify-center items-center my-8">
+                    <div class="relative w-36 h-36 chakra-rotate text-vesak-gold">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer Ring -->
+                            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4.5" stroke-dasharray="none"/>
+                            <!-- Inner axle rim -->
+                            <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="3"/>
+                            <!-- Center hub -->
+                            <circle cx="50" cy="50" r="5" fill="currentColor"/>
+                            <!-- Spoke Teeth/Nodes on Rim -->
+                            <circle cx="50" cy="5" r="2" fill="currentColor"/>
+                            <circle cx="95" cy="50" r="2" fill="currentColor"/>
+                            <circle cx="50" cy="95" r="2" fill="currentColor"/>
+                            <circle cx="5" cy="50" r="2" fill="currentColor"/>
+                            
+                            <!-- 8 Core Noble Spokes -->
+                            <line x1="50" y1="5" x2="50" y2="95" stroke="currentColor" stroke-width="3.5"/>
+                            <line x1="5" y1="50" x2="95" y2="50" stroke="currentColor" stroke-width="3.5"/>
+                            <line x1="18.2" y1="18.2" x2="81.8" y2="81.8" stroke="currentColor" stroke-width="3"/>
+                            <line x1="18.2" y1="81.8" x2="81.8" y2="18.2" stroke="currentColor" stroke-width="3"/>
+                        </svg>
+                    </div>
                 </div>
 
-                <div class="space-y-4 max-w-xl mx-auto bg-black/40 p-6 rounded-2xl border border-vesak-gold/20 backdrop-blur-md">
+                <div class="space-y-4 max-w-xl mx-auto bg-black/60 p-8 rounded-3xl border border-vesak-gold/20 backdrop-blur-md shadow-2xl">
                     <p id="main-greeting-text" class="text-sm md:text-base text-gray-200 leading-relaxed">
                         ත්‍රිවිධ රත්නයේ අනන්ත ආශිර්වාදයෙන් ඔබ සැමටත්, ඔබගේ පවුලේ සියලු දෙනාටත් නිදුක් නීරෝගී, වාසනාවන්ත, සැනසිලිදායක උතුම් වෙසක් මංගල්‍යයක් වේවායි සාදරයෙන් ප්‍රාර්ථනා කරමි!
                     </p>
-                    <p id="main-sender-signature" class="font-serif text-vesak-gold text-lg font-bold pt-2 border-t border-vesak-gold/10"></p>
+                    <p id="main-sender-signature" class="font-serif text-vesak-gold text-xl font-bold pt-3 border-t border-vesak-gold/15"></p>
                 </div>
             </div>
 
@@ -160,7 +271,7 @@
 
         <!-- BUDDHIST DHAMMAPADA INSIGHT -->
         <section class="max-w-4xl mx-auto px-6 py-12 text-center">
-            <div class="bg-gradient-to-b from-[#0b1b36] to-vesak-navy p-8 md:p-12 rounded-3xl border border-vesak-gold/10 shadow-2xl relative">
+            <div class="bg-gradient-to-b from-[#09152b] to-vesak-navy p-8 md:p-12 rounded-3xl border border-vesak-gold/10 shadow-2xl relative">
                 <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-vesak-gold text-vesak-navy rounded-full flex items-center justify-center shadow-lg">
                     <i class="fa-solid fa-quote-left text-xs"></i>
                 </div>
@@ -175,129 +286,112 @@
             </div>
         </section>
 
-        <!-- LIGHT A DIGITAL OIL LAMP AND LEAVE A BLESSING -->
-        <section class="max-w-5xl mx-auto px-6 py-16">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                
-                <!-- Lighting Section Visuals -->
-                <div class="bg-[#0b1b36]/60 p-8 rounded-3xl border border-vesak-gold/10 text-center space-y-6 relative overflow-hidden">
-                    <h3 class="font-serif text-2xl text-vesak-goldlight font-bold">ඩිජිටල් පහනක් දල්වන්න</h3>
-                    <p class="text-xs text-gray-400">වෙසක් මංගල්‍යය නිමිත්තෙන් සජීවීව ඩිජිටල් පහනක් දල්වා ප්‍රාර්ථනාවක් එක් කරන්න.</p>
-                    
-                    <!-- Lit lamp interactive visual -->
-                    <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
-                        <div id="pahan-flame" class="absolute top-4 w-6 h-10 bg-gradient-to-t from-vesak-orange to-vesak-glow rounded-full blur-[2px] animate-pulse opacity-0 transition-opacity duration-700"></div>
-                        <svg class="w-28 h-28 text-vesak-gold" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M10 60 C10 80, 90 80, 90 60 C80 50, 60 48, 50 48 C40 48, 20 50, 10 60 Z" fill="#aa5500" stroke="#773300" stroke-width="2"/>
-                            <ellipse cx="50" cy="54" rx="35" ry="8" fill="#552200"/>
+        <!-- DEVOTIONAL ANIMATED DISPLAY: VISUAL OIL LAMPS SHRINE -->
+        <section class="max-w-5xl mx-auto px-6 py-12">
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-xs uppercase tracking-[0.35em] text-vesak-gold font-bold block">පින්බර ආලෝක පූජාව</span>
+                <h2 class="font-serif text-2xl md:text-4xl text-vesak-goldlight font-bold text-glow">ඩිජිටල් පහන් පූජා මණ්ඩපය</h2>
+                <p class="text-xs text-gray-400 max-w-lg mx-auto">ලෝකය සිසාරා ප්‍රඥාවේ ආලෝකය විහිදුවමින් දැල්වෙන සිත් සනසන ඩිජිටල් මැටි පහන් ආලෝක පූජාව</p>
+            </div>
+
+            <!-- Row of multiple realistically flickering clay lamps with glowing halos -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 justify-center items-center">
+                <!-- Lamp 1 -->
+                <div class="bg-[#08152b]/60 p-6 rounded-2xl border border-vesak-gold/10 text-center relative overflow-hidden backdrop-blur-xs">
+                    <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                        <div class="absolute top-2 w-10 h-14 pointer-events-none flex items-center justify-center">
+                            <svg class="w-full h-full animated-flame" viewBox="0 0 40 60" fill="none">
+                                <path d="M20,5 C32,25 32,45 20,55 C8,45 8,25 20,5 Z" fill="url(#fireOuterGlow)" opacity="0.8"/>
+                                <path d="M20,15 C28,30 28,45 20,52 C12,45 12,30 20,15 Z" fill="url(#fireInnerGlow)"/>
+                            </svg>
+                        </div>
+                        <svg class="w-24 h-24 text-vesak-gold" viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="78" rx="28" ry="5" fill="#000" opacity="0.5"/>
+                            <path d="M15 60 C15 80, 85 80, 85 60 C75 52, 60 50, 50 50 C40 50, 25 52, 15 60 Z" fill="#aa5500" stroke="#773300" stroke-width="2"/>
+                            <ellipse cx="50" cy="56" rx="30" ry="6" fill="#552200"/>
+                            <ellipse cx="50" cy="58" rx="25" ry="4" fill="rgba(255, 153, 51, 0.3)" class="animate-pulse"/>
                         </svg>
                     </div>
-
-                    <!-- Counter -->
-                    <div class="text-sm">
-                        දල්වා ඇති මුළු පහන් සංඛ්‍යාව: <span id="lamp-counter" class="text-xl font-bold text-vesak-gold ml-1">124</span>
-                    </div>
-
-                    <!-- Lamp form -->
-                    <form id="lamp-form" class="space-y-4 text-left">
-                        <div>
-                            <input 
-                                type="text" 
-                                id="lamp-user-name" 
-                                required 
-                                placeholder="ඔබේ නම" 
-                                class="w-full px-4 py-3 bg-vesak-navy/80 border border-vesak-gold/30 rounded-xl focus:ring-1 focus:ring-vesak-gold focus:outline-none text-sm text-white"
-                            />
-                        </div>
-                        <div>
-                            <input 
-                                type="text" 
-                                id="lamp-wish" 
-                                required 
-                                placeholder="පහන දල්වා ප්‍රාර්ථනා කරන දෙය..." 
-                                class="w-full px-4 py-3 bg-vesak-navy/80 border border-vesak-gold/30 rounded-xl focus:ring-1 focus:ring-vesak-gold focus:outline-none text-sm text-white"
-                            />
-                        </div>
-                        <button 
-                            type="submit" 
-                            class="w-full py-3 bg-gradient-to-r from-vesak-orange to-vesak-gold text-vesak-navy font-bold rounded-xl text-sm transition-all hover:brightness-110 active:scale-95 shadow-md flex items-center justify-center gap-2"
-                        >
-                            <i class="fa-solid fa-fire"></i> ඩිජිටල් පහන දල්වන්න
-                        </button>
-                    </form>
+                    <span class="text-[10px] text-vesak-gold font-bold uppercase tracking-widest block mt-2">ප්‍රඥා ප්‍රදීපය</span>
                 </div>
 
-                <!-- Wishes Feed -->
-                <div class="space-y-6">
-                    <div class="border-l-4 border-vesak-gold pl-4">
-                        <h3 class="font-serif text-2xl text-vesak-goldlight font-bold">ප්‍රාර්ථනා පුවරුව</h3>
-                        <p class="text-xs text-gray-400">අන් අය එක් කළ උදාර වෙසක් ප්‍රාර්ථනාවන්</p>
+                <!-- Lamp 2 -->
+                <div class="bg-[#08152b]/60 p-6 rounded-2xl border border-vesak-gold/10 text-center relative overflow-hidden backdrop-blur-xs">
+                    <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                        <div class="absolute top-2 w-10 h-14 pointer-events-none flex items-center justify-center" style="animation-delay: -0.15s;">
+                            <svg class="w-full h-full animated-flame" viewBox="0 0 40 60" fill="none">
+                                <path d="M20,5 C32,25 32,45 20,55 C8,45 8,25 20,5 Z" fill="url(#fireOuterGlow)" opacity="0.8"/>
+                                <path d="M20,15 C28,30 28,45 20,52 C12,45 12,30 20,15 Z" fill="url(#fireInnerGlow)"/>
+                            </svg>
+                        </div>
+                        <svg class="w-24 h-24 text-vesak-gold" viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="78" rx="28" ry="5" fill="#000" opacity="0.5"/>
+                            <path d="M15 60 C15 80, 85 80, 85 60 C75 52, 60 50, 50 50 C40 50, 25 52, 15 60 Z" fill="#aa5500" stroke="#773300" stroke-width="2"/>
+                            <ellipse cx="50" cy="56" rx="30" ry="6" fill="#552200"/>
+                            <ellipse cx="50" cy="58" rx="25" ry="4" fill="rgba(255, 153, 51, 0.3)" class="animate-pulse"/>
+                        </svg>
                     </div>
-
-                    <div id="wishes-board" class="space-y-4 max-h-[360px] overflow-y-auto pr-2">
-                        <!-- Dynamic Wishes will insert here -->
-                    </div>
+                    <span class="text-[10px] text-vesak-gold font-bold uppercase tracking-widest block mt-2">සීල ප්‍රදීපය</span>
                 </div>
 
+                <!-- Lamp 3 -->
+                <div class="bg-[#08152b]/60 p-6 rounded-2xl border border-vesak-gold/10 text-center relative overflow-hidden backdrop-blur-xs">
+                    <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                        <div class="absolute top-2 w-10 h-14 pointer-events-none flex items-center justify-center" style="animation-delay: -0.3s;">
+                            <svg class="w-full h-full animated-flame" viewBox="0 0 40 60" fill="none">
+                                <path d="M20,5 C32,25 32,45 20,55 C8,45 8,25 20,5 Z" fill="url(#fireOuterGlow)" opacity="0.8"/>
+                                <path d="M20,15 C28,30 28,45 20,52 C12,45 12,30 20,15 Z" fill="url(#fireInnerGlow)"/>
+                            </svg>
+                        </div>
+                        <svg class="w-24 h-24 text-vesak-gold" viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="78" rx="28" ry="5" fill="#000" opacity="0.5"/>
+                            <path d="M15 60 C15 80, 85 80, 85 60 C75 52, 60 50, 50 50 C40 50, 25 52, 15 60 Z" fill="#aa5500" stroke="#773300" stroke-width="2"/>
+                            <ellipse cx="50" cy="56" rx="30" ry="6" fill="#552200"/>
+                            <ellipse cx="50" cy="58" rx="25" ry="4" fill="rgba(255, 153, 51, 0.3)" class="animate-pulse"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] text-vesak-gold font-bold uppercase tracking-widest block mt-2">සමාධි ප්‍රදීපය</span>
+                </div>
+
+                <!-- Lamp 4 -->
+                <div class="bg-[#08152b]/60 p-6 rounded-2xl border border-vesak-gold/10 text-center relative overflow-hidden backdrop-blur-xs">
+                    <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                        <div class="absolute top-2 w-10 h-14 pointer-events-none flex items-center justify-center" style="animation-delay: -0.45s;">
+                            <svg class="w-full h-full animated-flame" viewBox="0 0 40 60" fill="none">
+                                <path d="M20,5 C32,25 32,45 20,55 C8,45 8,25 20,5 Z" fill="url(#fireOuterGlow)" opacity="0.8"/>
+                                <path d="M20,15 C28,30 28,45 20,52 C12,45 12,30 20,15 Z" fill="url(#fireInnerGlow)"/>
+                            </svg>
+                        </div>
+                        <svg class="w-24 h-24 text-vesak-gold" viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="78" rx="28" ry="5" fill="#000" opacity="0.5"/>
+                            <path d="M15 60 C15 80, 85 80, 85 60 C75 52, 60 50, 50 50 C40 50, 25 52, 15 60 Z" fill="#aa5500" stroke="#773300" stroke-width="2"/>
+                            <ellipse cx="50" cy="56" rx="30" ry="6" fill="#552200"/>
+                            <ellipse cx="50" cy="58" rx="25" ry="4" fill="rgba(255, 153, 51, 0.3)" class="animate-pulse"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] text-vesak-gold font-bold uppercase tracking-widest block mt-2">මෙත්තා ප්‍රදීපය</span>
+                </div>
             </div>
         </section>
 
-        <!-- CREATE YOUR OWN CUSTOM CARD (CUSTOMIZE BOTH SENDER & MESSAGE) -->
-        <section class="max-w-2xl mx-auto px-6 py-12">
-            <div class="bg-gradient-to-r from-[#0d1627] to-[#0d2142] p-8 rounded-3xl border border-vesak-gold/30 shadow-xl text-center space-y-6 relative">
-                <h3 class="font-serif text-2xl text-vesak-goldlight font-bold">ඔබේ නමින් සහ ප්‍රාර්ථනාවෙන් සුබපැතුම් පතක් හදන්න</h3>
-                <p class="text-xs text-gray-300">ඔබේ නම සහ මිතුරන්ට යැවීමට කැමති විශේෂ වෙසක් ප්‍රාර්ථනා පණිවිඩය ඇතුළත් කර "සුබපැතුම් ලින්ක් එක හදන්න" ඔබන්න. ඉන්පසු එයWhatsApp හරහා බෙදාගන්න.</p>
-                
-                <div class="space-y-4 text-left">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-vesak-gold mb-2">ඔබගේ නම</label>
-                        <input 
-                            type="text" 
-                            id="custom-sender-name" 
-                            placeholder="උදා: නිමල් පෙරේරා" 
-                            class="w-full px-4 py-3 bg-vesak-navy border border-vesak-gold/20 rounded-xl text-sm text-white focus:border-vesak-gold focus:outline-none"
-                        />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-vesak-gold mb-2">ඔබේ වෙසක් ප්‍රාර්ථනාව / සුබපැතුම් පණිවිඩය</label>
-                        <textarea 
-                            id="custom-sender-msg" 
-                            rows="3"
-                            placeholder="ත්‍රිවිධ රත්නයේ අනන්ත ආශිර්වාදයෙන් නිදුක් නීරෝගී, වාසනාවන්ත, සැනසිලිදායක උතුම් වෙසක් මංගල්‍යයක් වේවා!" 
-                            class="w-full px-4 py-3 bg-vesak-navy border border-vesak-gold/20 rounded-xl text-sm text-white focus:border-vesak-gold focus:outline-none resize-none"
-                        ></textarea>
-                    </div>
-                    
-                    <button 
-                        id="btn-generate-link" 
-                        class="w-full py-3 bg-vesak-gold text-vesak-navy font-bold rounded-xl text-sm transition-all hover:bg-vesak-goldlight active:scale-95 flex items-center justify-center gap-2 shadow-md"
-                    >
-                        <i class="fa-solid fa-link"></i> සුබපැතුම් ලින්ක් එක හදන්න
-                    </button>
-                </div>
+        <!-- DEVOTIONAL ANIMATED DISPLAY: INTERACTIVE 3D ROTATING LANTERNS SHOWCASE -->
+        <section class="max-w-5xl mx-auto px-6 py-12 relative">
+            <div class="text-center space-y-4 mb-8">
+                <span class="text-xs uppercase tracking-[0.35em] text-vesak-gold font-bold block">පින්බර ආලෝක පූජාව</span>
+                <h2 class="font-serif text-2xl md:text-4xl text-vesak-goldlight font-bold text-glow">ත්‍රිමාණ වෙසක් මහා පහන් කූඩුව</h2>
+                <p class="text-xs text-gray-400 max-w-lg mx-auto">බෞද්ධ පංචවර්ණයෙන් බබළන, පැටව් කූඩු හතරක් සහිතව සැබෑ ලෙස අංශක 360ක් කැරකෙන සහ මවුස් එකෙන් කරකවා නැරඹිය හැකි අලංකාර 3D වෙසක් කූඩු රාජයා</p>
+                <p class="text-[10px] text-vesak-gold/80 italic"><i class="fa-solid fa-arrows-spin mr-1"></i> කූඩුව මත Click කර කරකවා බලන්න (Drag to Rotate)</p>
+            </div>
 
-                <!-- Link copy area (hidden initially) -->
-                <div id="share-area" class="hidden space-y-3 pt-4 border-t border-vesak-gold/20">
-                    <p class="text-xs text-green-400"><i class="fa-solid fa-circle-check mr-1"></i> ඔබගේ සුබපැතුම් සබැඳිය සාර්ථකව සූදානම් කර ඇත!</p>
-                    <div class="flex gap-2">
-                        <input 
-                            type="text" 
-                            id="generated-link-input" 
-                            readonly 
-                            class="flex-1 px-3 py-2 bg-vesak-navy border border-vesak-gold/30 rounded-lg text-xs text-gray-300"
-                        />
-                        <button 
-                            id="btn-copy-link" 
-                            class="bg-vesak-gold text-vesak-navy font-bold px-4 rounded-lg text-xs hover:bg-vesak-goldlight"
-                        >
-                            Copy
-                        </button>
-                    </div>
-                    <div class="flex justify-center gap-4 pt-2">
-                        <a id="btn-share-whatsapp" href="#" target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-4 rounded-full text-xs flex items-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
-                        </a>
-                    </div>
+            <!-- THREE.JS 3D CANVAS WRAPPER -->
+            <div class="relative w-full max-w-3xl h-[500px] mx-auto bg-gradient-to-b from-[#040b1a] to-[#01040a] rounded-3xl border-2 border-vesak-gold/30 shadow-2xl overflow-hidden group">
+                <!-- Glowing Aura behind the canvas -->
+                <div class="absolute inset-0 bg-radial-gradient from-vesak-gold/5 via-transparent to-transparent pointer-events-none z-10"></div>
+                <!-- Interactive Canvas -->
+                <div id="three-canvas-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                <!-- Info overlay -->
+                <div class="absolute bottom-4 left-4 z-20 text-[10px] text-gray-500 bg-black/60 px-4 py-2 rounded-full border border-white/5 backdrop-blur-xs">
+                    <span class="text-vesak-gold font-bold">3D දර්ශනය</span> | අත්හදා බලන්න: මවුස් එකෙන් ඇද කරකවන්න
                 </div>
             </div>
         </section>
@@ -317,14 +411,15 @@
     </div>
 
     <script>
-        // ==========================================
-        // DYNAMIC CENTRAL CONFIGURATION DATA DICTIONARY
-        // ==========================================
+        // =========================================================================
+        // DYNAMIC CENTRAL CONFIGURATION DATA DICTIONARY (FULLY CUSTOMIZABLE FOR CLIENTS)
+        // =========================================================================
         const VESAK_DATA = {
             title: "උතුම් වෙසක් මංගල්‍යයක් වේවා!",
             year: "බුද්ධ වර්ෂ 2570 වෙසක් මංගල්‍යය",
             defaultSender: "අප සැමගෙන්",
             defaultGreetingMessage: "ත්‍රිවිධ රත්නයේ අනන්ත ආශිර්වාදයෙන් ඔබ සැමටත්, ඔබගේ පවුලේ සියලු දෙනාටත් නිදුක් නීරෝගී, වාසනාවන්ත, සැනසිලිදායක උතුම් වෙසක් මංගල්‍යයක් වේවායි සාදරයෙන් ප්‍රාර්ථනා කරමි!",
+            
             dhammaVerses: [
                 { pali: "මනොපුබ්බංගමා ධම්මා - මනොසෙට්ඨා මනොමයා", sinhala: "සියලු ධර්මයන්ට සිත පෙරටු වෙයි. සිතම ශ්‍රේෂ්ඨ වෙයි. සිතින්ම උපදියි." },
                 { pali: "ආරොග්‍යපරමා ලාභා - සන්තුට්ඨිපරමං ධනං", sinhala: "නිරෝගීකම උතුම්ම ලාභයයි. සතුට උතුම්ම ධනයයි." },
@@ -341,7 +436,7 @@
             }
         };
 
-        // --- GET CUSTOM SENDER NAME & MESSAGE FROM URL QUERY PARAM ---
+        // --- MANAGE URL REDIRECTS / CARD DECODING ---
         const urlParams = new URLSearchParams(window.location.search);
         let customSender = urlParams.get('from');
         let customMsg = urlParams.get('msg');
@@ -358,7 +453,7 @@
             customMsg = VESAK_DATA.defaultGreetingMessage;
         }
 
-        // --- INITIALIZE THE DOM USING CONFIG DATA ---
+        // --- INITIALIZE DOM GREETINGS ---
         function initVesakContent() {
             document.title = VESAK_DATA.title;
             document.getElementById('cover-sender-display').innerText = `මෙය ${customSender} විසින් ඔබ වෙත එවූ සුබපැතුමකි.`;
@@ -366,7 +461,6 @@
             document.getElementById('main-greeting-text').innerText = customMsg;
             document.getElementById('footer-year').innerText = `${VESAK_DATA.year} | වෙසක් පුර පසළොස්වක පොහෝ දින`;
             
-            // Populate initial Dhamma Verse
             setDhammaVerse(0);
         }
 
@@ -382,11 +476,9 @@
             setDhammaVerse(verseIndex);
         });
 
-        // Initialize content immediately
         initVesakContent();
 
-
-        // --- AMBIENT SOUND ENGINE (TEMPLE CHIME via WEB AUDIO API) ---
+        // --- AUDIO ENGINE: GENERATING REALISTIC TEMPLE CHIME ---
         let audioCtx = null;
         let isAudioPlaying = false;
         let audioInterval = null;
@@ -410,25 +502,24 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-            // Rich overtones to make it sound like a temple bell
+            // Resonant overtone oscillators
             const overtone = audioCtx.createOscillator();
             const overtoneGain = audioCtx.createGain();
             overtone.type = 'sine';
             overtone.frequency.setValueAtTime(freq * 1.5, audioCtx.currentTime);
-            overtoneGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+            overtoneGain.gain.setValueAtTime(0.025, audioCtx.currentTime);
 
             filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
+            filter.frequency.setValueAtTime(900, audioCtx.currentTime);
 
             gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-            gainNode.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+            gainNode.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.05);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
 
-            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration - 1);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration - 0.8);
 
             osc.connect(filter);
             overtone.connect(filter);
-            
             filter.connect(gainNode);
             gainNode.connect(audioCtx.destination);
 
@@ -471,8 +562,7 @@
             }
         });
 
-
-        // --- PARTICLE EFFECT CANVAS ENGINE (Glow rising embers & Stars) ---
+        // --- RISING FIREFLY EMBER PARTICLES ENGINE ---
         function runParticleCanvas(canvasId, densityMultiplier = 1) {
             const canvas = document.getElementById(canvasId);
             const ctx = canvas.getContext('2d');
@@ -543,7 +633,304 @@
             animate();
         }
 
-        // --- INTERACTIVE SYSTEM CONTROLLERS ---
+        // =========================================================================
+        // THREE.JS REALISTIC 3D VESAK LANTERN GENERATOR
+        // =========================================================================
+        let scene, camera, renderer, parentLanternGroup;
+        let tassels = [];
+        let time = 0;
+
+        // Custom Mouse Orbit controls variables
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+        let targetRotationY = 0;
+        let targetRotationX = 0;
+        let currentRotationY = 0;
+        let currentRotationX = 0;
+
+        function init3DLanternComplex() {
+            const container = document.getElementById('three-canvas-container');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            // 1. Scene creation
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x030814, 0.05);
+
+            // 2. Camera setup
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.set(0, 0, 9);
+
+            // 3. Renderer setup
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+
+            // 4. Lights
+            const ambientLight = new THREE.AmbientLight(0x0d1b3e, 1.8);
+            scene.add(ambientLight);
+
+            // Main Core Point Light representing candle flame inside
+            const coreLight = new THREE.PointLight(0xff9900, 8, 12);
+            coreLight.position.set(0, 0, 0);
+            scene.add(coreLight);
+
+            // 5. Parent group for entire structure (which will rotate and sway)
+            parentLanternGroup = new THREE.Group();
+            scene.add(parentLanternGroup);
+
+            // 6. Materials
+            // Semi-translucent material matching oil-paper look of traditional lanterns
+            const createLanternMaterial = (colorCode) => {
+                return new THREE.MeshStandardMaterial({
+                    color: colorCode,
+                    roughness: 0.2,
+                    metalness: 0.1,
+                    transparent: true,
+                    opacity: 0.88,
+                    side: THREE.DoubleSide,
+                    emissive: colorCode,
+                    emissiveIntensity: 0.45
+                });
+            };
+
+            const goldenMaterial = createLanternMaterial(0xffaa11);
+            const blueMaterial = createLanternMaterial(0x0033cc);
+            const redMaterial = createLanternMaterial(0xcc0000);
+            const whiteMaterial = createLanternMaterial(0xfaf0e6);
+            const orangeMaterial = createLanternMaterial(0xff7700);
+
+            // Traditional bamboo frame effect
+            const frameMaterial = new THREE.MeshBasicMaterial({
+                color: 0xd4af37,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.7
+            });
+
+            // 7. Traditional Vesak Lantern generator function
+            // Traditional "Ata-Pattama" is basically a central cube with 4-sided pyramids on all its faces.
+            function buildTraditionalLantern(scale, mainMat, frameMat) {
+                const group = new THREE.Group();
+                const cubeSize = scale * 0.6;
+                const pyramidHeight = scale * 0.72;
+
+                // Central Cube structure
+                const cubeGeo = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
+                const cubeMesh = new THREE.Mesh(cubeGeo, mainMat);
+                const cubeFrame = new THREE.Mesh(cubeGeo, frameMat);
+                group.add(cubeMesh, cubeFrame);
+
+                // Cone geometry with 4 sides is a perfect square pyramid
+                const pyrGeo = new THREE.ConeGeometry(cubeSize * Math.SQRT1_2, pyramidHeight, 4);
+                // Translate pivot to bottom base
+                pyrGeo.translate(0, pyramidHeight / 2, 0);
+
+                // Rotations and offsets for pyramids to sit flush on 6 faces of the cube
+                const orientations = [
+                    { rot: [0, 0, 0], pos: [0, cubeSize/2, 0] },             // Top
+                    { rot: [Math.PI, 0, 0], pos: [0, -cubeSize/2, 0] },       // Bottom
+                    { rot: [Math.PI/2, 0, 0], pos: [0, 0, cubeSize/2] },       // Front
+                    { rot: [-Math.PI/2, 0, 0], pos: [0, 0, -cubeSize/2] },     // Back
+                    { rot: [0, 0, -Math.PI/2], pos: [cubeSize/2, 0, 0] },      // Right
+                    { rot: [0, 0, Math.PI/2], pos: [-cubeSize/2, 0, 0] }       // Left
+                ];
+
+                orientations.forEach(o => {
+                    const pyrMesh = new THREE.Mesh(pyrGeo, mainMat);
+                    const pyrFrame = new THREE.Mesh(pyrGeo, frameMat);
+                    
+                    pyrMesh.rotation.fromArray(o.rot);
+                    pyrMesh.position.fromArray(o.pos);
+                    pyrFrame.rotation.fromArray(o.rot);
+                    pyrFrame.position.fromArray(o.pos);
+
+                    group.add(pyrMesh, pyrFrame);
+                });
+
+                return group;
+            }
+
+            // 8. Construct main central lantern
+            const mainLantern = buildTraditionalLantern(2.0, goldenMaterial, frameMaterial);
+            parentLanternGroup.add(mainLantern);
+
+            // 9. Construct 4 Satellite Patau lanterns hanging from 4 corners
+            const patauScales = 0.85;
+            const patauDistance = 2.6;
+            const patauYOffset = -1.0;
+
+            const patauLanterns = [
+                { color: blueMaterial, pos: [patauDistance, patauYOffset, 0] },     // Blue (Right)
+                { color: redMaterial, pos: [-patauDistance, patauYOffset, 0] },    // Red (Left)
+                { color: whiteMaterial, pos: [0, patauYOffset, patauDistance] },   // White (Front)
+                { color: orangeMaterial, pos: [0, patauYOffset, -patauDistance] }   // Orange (Back)
+            ];
+
+            patauLanterns.forEach(config => {
+                const patau = buildTraditionalLantern(patauScales, config.color, frameMaterial);
+                patau.position.fromArray(config.pos);
+                parentLanternGroup.add(patau);
+
+                // Create thread connecting thread line from main body axis to the satellite
+                const linePoints = [];
+                linePoints.push(new THREE.Vector3(0, 0.4, 0));
+                linePoints.push(new THREE.Vector3(config.pos[0], config.pos[1] + 0.45, config.pos[2]));
+                
+                const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+                const lineMat = new THREE.LineBasicMaterial({ color: 0xd4af37, linewidth: 2 });
+                const thread = new THREE.Line(lineGeo, lineMat);
+                parentLanternGroup.add(thread);
+
+                // Add small glowing point light inside each satellite patau
+                const sLight = new THREE.PointLight(config.color.color, 3, 5);
+                sLight.position.fromArray(config.pos);
+                parentLanternGroup.add(sLight);
+
+                // Append tassels for each satellite lantern
+                addWindTassels(patau, config.pos, 0.1, 0.9);
+            });
+
+            // Append main larger tassels to central lantern
+            addWindTassels(mainLantern, [0, -1.2, 0], 0.22, 1.8);
+
+            // 10. Generate paper tassels
+            function addWindTassels(lantern, baseOffset, width, length) {
+                const tasselGeo = new THREE.PlaneGeometry(width, length, 1, 8);
+                const tasselMat = new THREE.MeshBasicMaterial({
+                    color: 0xffdd88,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.75
+                });
+
+                // Attach 4 long paper strips at bottom of the lantern base
+                for (let i = 0; i < 4; i++) {
+                    const tassel = new THREE.Mesh(tasselGeo, tasselMat);
+                    // Distribute slightly around bottom
+                    const angle = (i * Math.PI) / 2;
+                    tassel.position.set(
+                        baseOffset[0] + Math.cos(angle) * (width * 1.5),
+                        baseOffset[1] - (length / 2) - 0.2,
+                        baseOffset[2] + Math.sin(angle) * (width * 1.5)
+                    );
+                    parentLanternGroup.add(tassel);
+                    
+                    // Keep references to animate waves
+                    tassels.push({
+                        mesh: tassel,
+                        initialY: tassel.position.y,
+                        initialX: tassel.position.x,
+                        initialZ: tassel.position.z,
+                        speedOffset: Math.random() * 5
+                    });
+                }
+            }
+
+            // --- MOUSE DRAG / TOUCH INTERACTIVE ORBIT ROTATION SYSTEM ---
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            container.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - previousMousePosition.x;
+                const deltaY = e.clientY - previousMousePosition.y;
+
+                targetRotationY += deltaX * 0.007;
+                targetRotationX += deltaY * 0.007;
+
+                // Clamp X vertical orbit angles so it doesn't flip upside down
+                targetRotationX = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, targetRotationX));
+
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            // Touch support for mobiles
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            });
+
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.touches[0].clientX - previousMousePosition.x;
+                const deltaY = e.touches[0].clientY - previousMousePosition.y;
+
+                targetRotationY += deltaX * 0.01;
+                targetRotationX += deltaY * 0.01;
+
+                targetRotationX = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, targetRotationX));
+
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            });
+
+            window.addEventListener('touchend', () => { isDragging = false; });
+
+            // Window resize handler
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            // Start loop
+            animate3D();
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            time += 0.02;
+
+            // 1. Natural automatic rotating loop
+            if (!isDragging) {
+                targetRotationY += 0.005; // Gentle constant automatic orbit spin
+            }
+
+            // Smooth interpolation (damping) for realistic touch rotation feel
+            currentRotationY += (targetRotationY - currentRotationY) * 0.1;
+            currentRotationX += (targetRotationX - currentRotationX) * 0.1;
+
+            parentLanternGroup.rotation.y = currentRotationY;
+            parentLanternGroup.rotation.x = currentRotationX;
+
+            // 2. Wind swaying effect on entire group
+            parentLanternGroup.rotation.z = Math.sin(time * 0.5) * 0.05;
+
+            // 3. Flickering light simulation
+            const lightLevel = 6 + Math.sin(time * 12) * 1.5;
+            scene.traverse(child => {
+                if (child.isPointLight) {
+                    child.intensity = lightLevel;
+                }
+            });
+
+            // 4. Animate tassel ribbons blowing in wind
+            tassels.forEach(t => {
+                const positions = t.mesh.geometry.attributes.position;
+                const vertexCount = positions.count;
+
+                for (let i = 0; i < vertexCount; i++) {
+                    const yVal = positions.getY(i);
+                    // Wave factor increases at the free bottom tip of paper ribbons
+                    const factor = (1 - (yVal + 0.9) / 1.8);
+                    const wave = Math.sin(time * 3 + yVal * 2 + t.speedOffset) * 0.15 * factor;
+                    positions.setX(i, wave);
+                }
+                positions.needsUpdate = true;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        // --- PAGE CONTROLLER SYSTEM (SPLASH TRANSITION) ---
         const btnEnter = document.getElementById('btn-enter');
         const coverOverlay = document.getElementById('cover-overlay');
         const mainWrapper = document.getElementById('main-wrapper');
@@ -567,118 +954,14 @@
                 setTimeout(() => {
                     mainWrapper.classList.add('opacity-100');
                     runParticleCanvas('main-particles', 1.2);
+                    // Initialize Three.js scene only after page load ensures width is calculated correctly
+                    init3DLanternComplex();
                 }, 100);
 
             }, 1000);
         });
 
-
-        // --- INTERACTIVE DIGITAL OIL LAMP & BLESSINGS WALL ENGINE ---
-        const defaultWishes = [
-            { author: "මාලනී ගුණසේකර", text: "මෙම උතුම් පෝ දින සියලු දෙනාටම සැනසීම හා නීරෝගීභාවය ලැබේවා!" },
-            { author: "රුවන් දිසානායක", text: "ලක්වැසි සැමට පින්බර සන්සුන් වෙසක් මංගල්‍යයක් වේවා!" },
-            { author: "සමන් කුමාර", text: "සිත පිරිසිදුව තබාගෙන නිවන් මග අවබෝධ කරගැනීමට ශක්තිය ලැබේවා!" }
-        ];
-
-        let savedWishes = JSON.parse(localStorage.getItem('vesak_wishes')) || defaultWishes;
-        let lampCount = savedWishes.length + 124; // Base dummy counter
-
-        function renderWishesBoard() {
-            const board = document.getElementById('wishes-board');
-            board.innerHTML = '';
-            
-            savedWishes.forEach((wish, idx) => {
-                const wishCard = document.createElement('div');
-                wishCard.className = 'bg-[#0b1b36]/40 p-4 rounded-xl border border-vesak-gold/10 relative transition-all duration-300 hover:border-vesak-gold/30';
-                wishCard.innerHTML = `
-                    <div class="absolute top-2 right-3 text-vesak-gold/20 text-xl font-serif">“</div>
-                    <p class="text-xs text-gray-300 leading-relaxed italic">"${wish.text}"</p>
-                    <div class="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[10px]">
-                        <span class="font-bold text-vesak-goldlight">${wish.author}</span>
-                        <span class="text-orange-400 font-semibold"><i class="fa-solid fa-fire mr-1 text-[8px]"></i> පහනක් දැල්වීය</span>
-                    </div>
-                `;
-                board.appendChild(wishCard);
-            });
-
-            document.getElementById('lamp-counter').innerText = lampCount;
-        }
-
-        const lampForm = document.getElementById('lamp-form');
-        lampForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const name = document.getElementById('lamp-user-name').value;
-            const wishText = document.getElementById('lamp-wish').value;
-            
-            const newWish = {
-                author: name,
-                text: wishText
-            };
-
-            savedWishes.unshift(newWish);
-            localStorage.setItem('vesak_wishes', JSON.stringify(savedWishes));
-            
-            lampCount++;
-            
-            // Light animation triggering
-            const flame = document.getElementById('pahan-flame');
-            flame.classList.remove('opacity-0');
-            flame.classList.add('opacity-100');
-
-            // Reset Form & Render Updated List
-            lampForm.reset();
-            renderWishesBoard();
-
-            showToast("ඔබ සාර්ථකව ඩිජිටල් පහනක් දල්වා ප්‍රාර්ථනාවක් එක් කළා!");
-
-            // Play ambient bell on successful lighting
-            playTempleBell(VESAK_DATA.audio.frequency * 1.2, 5);
-        });
-
-        // First render of blessings wall
-        renderWishesBoard();
-
-
-        // --- DYNAMIC CUSTOM WISH CARD GENERATOR (WITH CUSTOM MSG CAPABILITY) ---
-        const btnGenerateLink = document.getElementById('btn-generate-link');
-        const customSenderInput = document.getElementById('custom-sender-name');
-        const customSenderMsg = document.getElementById('custom-sender-msg');
-        const shareArea = document.getElementById('share-area');
-        const generatedLinkInput = document.getElementById('generated-link-input');
-        const btnCopyLink = document.getElementById('btn-copy-link');
-
-        btnGenerateLink.addEventListener('click', () => {
-            const senderName = customSenderInput.value.trim();
-            const senderMsg = customSenderMsg.value.trim();
-
-            if (!senderName) {
-                showToast("කරුණාකර ඔබගේ නම ඇතුළත් කරන්න!");
-                return;
-            }
-
-            // Fallback to default greeting if message is left blank
-            const finalMsg = senderMsg ? senderMsg : VESAK_DATA.defaultGreetingMessage;
-
-            const currentUrlBase = window.location.origin + window.location.pathname;
-            const finalShareUrl = `${currentUrlBase}?from=${encodeURIComponent(senderName)}&msg=${encodeURIComponent(finalMsg)}`;
-            
-            generatedLinkInput.value = finalShareUrl;
-            shareArea.classList.remove('hidden');
-
-            // Set up share buttons
-            const whatsappText = encodeURIComponent(`🌸 සාමකාමී වෙසක් මංගල්‍යයක් වේවා! 🌸\n\nමෙන්න මගෙන් ඔයාට ලැබුණු විශේෂිත වෙසක් සුබපැතුම් පත. පහන දල්වා විවෘත කරන්න: `);
-            document.getElementById('btn-share-whatsapp').href = `https://api.whatsapp.com/send?text=${whatsappText}${encodeURIComponent(finalShareUrl)}`;
-        });
-
-        btnCopyLink.addEventListener('click', () => {
-            generatedLinkInput.select();
-            generatedLinkInput.setSelectionRange(0, 99999); // Mobile compatibility
-            document.execCommand('copy');
-            showToast("ලින්ක් එක සාර්ථකව Copy කරගත්තා!");
-        });
-
-        // --- TOAST NOTIFICATION GENERATOR ---
+        // --- NOTIFICATION TOAST WRAPPER ---
         function showToast(message) {
             const toast = document.getElementById('toast-notif');
             toast.innerText = message;
